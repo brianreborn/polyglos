@@ -1,9 +1,9 @@
-# Japanglify
+# Polyglos
 
 Stuck on Japanese text in a chat app, a game, a tweet, or a webpage?
-Japanglify reads it for you, right where you found it.
+Polyglos reads it for you, right where you found it.
 
-Select any Japanese text on your phone — in any app — and Japanglify
+Select any Japanese text on your phone — in any app — and Polyglos
 adds furigana (how to read it), romaji (how to say it), and, if you
 want, an English meaning and a matching emoji. No switching apps, no
 retyping, no waiting on a translator page to load. Just select, tap,
@@ -30,7 +30,7 @@ and read.
 
 ---
 
-Android app that adds a **global text-selection menu item**. Selecting Japanese text and tapping **Japanglify** expands the selection in place (or copies it when the host is read-only) with:
+Android app that adds a **global text-selection menu item**. Selecting Japanese text and tapping **Polyglos** expands the selection in place (or copies it when the host is read-only) with:
 
 1. **Base text** — the original selection  
 2. **Furigana** — hiragana readings (ruby basis; kanji via Kuromoji/IPADIC)  
@@ -42,10 +42,10 @@ No prompts on the menu action. All options live on a separate settings screen (a
 
 Not on the Play Store — install the APK directly from the latest GitHub Release:
 
-**[⬇ Download app-release.apk](https://github.com/brianreborn/japanglify/releases/latest/download/app-release.apk)** (signed, dictionaries on demand)
+**[⬇ Download app-release.apk](https://github.com/brianreborn/polyglos/releases/latest/download/app-release.apk)** (signed, dictionaries on demand)
 
 A fully-offline **bundled** build (dictionaries included, larger APK) is
-`app-bundled-release.apk` on the [Releases page](https://github.com/brianreborn/japanglify/releases/latest). Debug builds of both flavors are there too.
+`app-bundled-release.apk` on the [Releases page](https://github.com/brianreborn/polyglos/releases/latest). Debug builds of both flavors are there too.
 
 Current release: **1.0.0-beta1**.
 
@@ -55,13 +55,13 @@ Since this isn't a Play Store install, Android will warn about installing from a
 
 GitHub has two objects. **Issue** (bug report) is the problem. **Pull request** is a proposed code change plus tester APKs. There is no “problem report.” This project does not use the letters “PR” in this README — they get read as the wrong thing.
 
-Watch the **issue**. Install testers from a comment on the **pull request**, not from `/latest`. Tester builds use a different signing key — **uninstall Japanglify first**.
+Watch the **issue**. Install testers from a comment on the **pull request**, not from `/latest`. Tester builds use a different signing key — **uninstall Polyglos first**.
 
 If a fix does not UAT: comment on **that pull request** (what you tried). Do not open a new issue. The next commit on the same pull request publishes new APKs (GitHub tags them `pr-<pull-request-number>-build-<n>`). Uninstall the old tester, install the new links, try again.
 
 Owner: `/accept` or 👍 on the **issue body** to start work; free-form English on the **pull request** to steer it. `/latest` is never a tester key.
 
-Full guide: [docs/japanglify/ci-for-humans.md](docs/japanglify/ci-for-humans.md).
+Full guide: [docs/polyglos/ci-for-humans.md](docs/polyglos/ci-for-humans.md).
 
 ## Features
 
@@ -187,28 +187,28 @@ Skip the Android app module (domain only): `./gradlew -PincludeApp=false :domain
 
 ## Usage
 
-1. Install the APK and open **Japanglify** once (settings / options).  
+1. Install the APK and open **Polyglos** once (settings / options).  
 2. In any app, select Japanese text.  
-3. Tap **Japanglify** in the selection toolbar (check the **⋮ overflow** if it is not among the first icons — Android only shows a few `PROCESS_TEXT` actions inline).  
+3. Tap **Polyglos** in the selection toolbar (check the **⋮ overflow** if it is not among the first icons — Android only shows a few `PROCESS_TEXT` actions inline).  
 4. Editable fields are replaced; read-only selections are copied to the clipboard.
 
-### If Japanglify does not appear in the selection menu
+### If Polyglos does not appear in the selection menu
 
 | Cause | What to do |
 |-------|------------|
 | Overflow | Open ⋮ / “…” on the floating toolbar — custom actions often live there |
 | Host app (e.g. **Twitter/X**) | Custom menus never call `PROCESS_TEXT` — use **Clipboard assist** instead |
 | MIME type | `PROCESS_TEXT` is registered as `text/plain` only (what the platform actually queries) |
-| Not installed / disabled | Reinstall APK; check Settings → Apps that Japanglify is enabled |
+| Not installed / disabled | Reinstall APK; check Settings → Apps that Polyglos is enabled |
 
 ### Copy hook (primary path for X)
 
-X never lists third-party items in Cut/Copy/Paste. Japanglify’s **main** path is:
+X never lists third-party items in Cut/Copy/Paste. Polyglos’s **main** path is:
 
-1. Japanglify → enable **Process on Copy** → allow notifications.  
-2. **Accessibility settings** → enable **Japanglify Copy assist** (status must be On).  
+1. Polyglos → enable **Process on Copy** → allow notifications.  
+2. **Accessibility settings** → enable **Polyglos Copy assist** (status must be On).  
 3. In X: select text → tap **Copy**.  
-4. Auto Japanglify (uses remembered selection and/or clipboard with retries).  
+4. Auto Polyglos (uses remembered selection and/or clipboard with retries).  
 5. Result notification → **tap to copy** → **Paste**.  
 
 Optional: floating chip on selection is secondary. FGS clipboard watch is a weak fallback.
@@ -216,14 +216,14 @@ Optional: floating chip on selection is secondary. FGS clipboard watch is a weak
 #### If the Accessibility toggle won't turn on ("restricted setting")
 
 Android blocks apps installed **outside** an app store (which is how you got
-this APK, since Japanglify isn't on the Play Store) from using Accessibility
+this APK, since Polyglos isn't on the Play Store) from using Accessibility
 until you explicitly unlock it:
 
-1. Settings → **Apps** → **See all apps** → scroll to **Japanglify**.
+1. Settings → **Apps** → **See all apps** → scroll to **Polyglos**.
 2. Open it → tap the **⋮** overflow menu (top-right) → **Allow restricted settings**.
-3. Now enable Accessibility → **Japanglify Copy assist** as in step 2 above — the toggle will work.
+3. Now enable Accessibility → **Polyglos Copy assist** as in step 2 above — the toggle will work.
 
-(The Accessibility list also shows a stock Android "shortcut" toggle — that's an OS-level quick-toggle gesture common to every accessibility service, not something Japanglify adds; it isn't part of the setup above.)
+(The Accessibility list also shows a stock Android "shortcut" toggle — that's an OS-level quick-toggle gesture common to every accessibility service, not something Polyglos adds; it isn't part of the setup above.)
 
 <details open>
 <summary><b>Screenshots — every tap, start to finish</b></summary>
@@ -234,13 +234,13 @@ until you explicitly unlock it:
 <td align="center" width="25%"><img src="docs/screenshots/settings-home.png" width="180" alt="Android Settings home screen, with the Apps entry highlighted"><br><sub>1. Settings → <b>Apps</b></sub></td>
 <td align="center" width="25%"><img src="docs/screenshots/apps-list.png" width="180" alt="Android Settings Apps screen, with recently opened apps and the See all apps link"><br><sub>2. Tap <b>See all apps</b></sub></td>
 <td align="center" width="25%"><img src="docs/screenshots/all-apps-list.png" width="180" alt="Android Settings All apps list, scrolled to apps starting with A"><br><sub>3. Scroll the full app list…</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/all-apps-japanglify.png" width="180" alt="Android Settings All apps list, scrolled down to show the Japanglify entry"><br><sub>4. …to find <b>Japanglify</b></sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/all-apps-polyglos.png" width="180" alt="Android Settings All apps list, scrolled down to show the Polyglos entry"><br><sub>4. …to find <b>Polyglos</b></sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/app-info.png" width="180" alt="Japanglify App info page in Android Settings, with the overflow menu icon in the top-right corner"><br><sub>5. Tap <b>⋮</b> → <b>Allow restricted settings</b></sub></td>
-<td align="center"><img src="docs/screenshots/accessibility-list.png" width="180" alt="Android Accessibility settings list, showing the Japanglify Copy assist entry under Downloaded apps, currently Off"><br><sub>6. Accessibility → <b>Japanglify Copy assist</b></sub></td>
-<td align="center"><img src="docs/screenshots/accessibility-toggle.png" width="180" alt="Japanglify Copy assist detail screen in Accessibility settings, with the Use Japanglify Copy assist toggle"><br><sub>7. Flip <b>Use Japanglify Copy assist</b> on</sub></td>
-<td align="center"><img src="docs/screenshots/accessibility-confirm.png" width="180" alt="Android confirmation dialog asking to allow Japanglify Copy assist full control of the device, with Allow/Deny/Uninstall options"><br><sub>8. Confirm the permission dialog</sub></td>
+<td align="center"><img src="docs/screenshots/app-info.png" width="180" alt="Polyglos App info page in Android Settings, with the overflow menu icon in the top-right corner"><br><sub>5. Tap <b>⋮</b> → <b>Allow restricted settings</b></sub></td>
+<td align="center"><img src="docs/screenshots/accessibility-list.png" width="180" alt="Android Accessibility settings list, showing the Polyglos Copy assist entry under Downloaded apps, currently Off"><br><sub>6. Accessibility → <b>Polyglos Copy assist</b></sub></td>
+<td align="center"><img src="docs/screenshots/accessibility-toggle.png" width="180" alt="Polyglos Copy assist detail screen in Accessibility settings, with the Use Polyglos Copy assist toggle"><br><sub>7. Flip <b>Use Polyglos Copy assist</b> on</sub></td>
+<td align="center"><img src="docs/screenshots/accessibility-confirm.png" width="180" alt="Android confirmation dialog asking to allow Polyglos Copy assist full control of the device, with Allow/Deny/Uninstall options"><br><sub>8. Confirm the permission dialog</sub></td>
 </tr>
 </table>
 
@@ -248,7 +248,7 @@ until you explicitly unlock it:
 
 ### Settings (separate screen only)
 
-<img src="docs/screenshots/settings.png" width="300" alt="Japanglify settings screen, showing the Reset background services button and Scripts options">
+<img src="docs/screenshots/settings.png" width="300" alt="Polyglos settings screen, showing the Reset background services button and Scripts options">
 
 - Include furigana / romaji  
 - Furigana on kanji only  
